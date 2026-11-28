@@ -1,5 +1,9 @@
 # Changelog
 
+## CLI 0.19.1 (2026-11-28)
+
+- The HTML report groups findings by severity and links each rule ID to its documentation on vastlint.org. Each finding shows its message, available XML location, and specification reference.
+
 ## CLI 0.19.0 (2026-11-26)
 
 - Follow links beside annotated VAST declarations to relevant reading on vastlint.org. The links contain only public topic names.

@@ -210,13 +210,13 @@ fn located_finding_links_back_to_its_exact_minified_xml_row() {
         .split_once('\'')
         .unwrap();
     let card = report
-        .split(&format!("class=finding id=f{anchor}>"))
+        .split(&format!("class=finding id=f{anchor} "))
         .nth(1)
         .unwrap()
         .split("</div>")
         .next()
         .unwrap();
-    assert!(card.contains(rule));
+    assert!(card.contains(&format!("href='https://vastlint.org/docs/rules/{rule}/'")));
     assert!(card.contains(&format!("href='#e{element_id}'")));
 }
 

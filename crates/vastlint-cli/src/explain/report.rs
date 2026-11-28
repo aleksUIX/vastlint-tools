@@ -2,7 +2,7 @@ use std::collections::{HashMap, HashSet};
 use std::fmt::{self, Write};
 
 use roxmltree::{Document, Node, ParsingOptions};
-use vastlint_core::{Issue, ValidationResult};
+use vastlint_core::{Issue, Severity, ValidationResult};
 
 use super::{assets::Embedded, guide};
 
@@ -801,41 +801,95 @@ fn measurement(out: &mut String, members: &[Element<'_>]) {
         out.push_str("</div>");
     }
 }
+fn finding_rule_link(out: &mut String, rule: &str) {
+    // The newer CTV checks share the portfolio guide until they have individual pages.
+    let url = if rule.starts_with("VAST-2.0-ctv-") && !rule.starts_with("VAST-2.0-ctv-portfolio-") {
+        "https://vastlint.org/docs/ctv-ad-portfolio/".to_owned()
+    } else {
+        let directory = if rule.starts_with("SIMID-") {
+            "simid-rules"
+        } else if rule.starts_with("VPAID-") {
+            "vpaid-rules"
+        } else {
+            "rules"
+        };
+        format!("https://vastlint.org/docs/{directory}/{rule}/")
+    };
+    write!(
+        out,
+        "<a class=rule-ref href='{}' target='_blank' rel='noopener noreferrer'><code>{}</code></a>",
+        H(&url),
+        H(rule)
+    )
+    .unwrap();
+}
+
 fn findings(out: &mut String, result: &ValidationResult, index: Option<&Index<'_>>) {
     out.push_str("<section id=findings class=panel><h2>Validation findings</h2>");
     let summary = &result.summary;
-    write!(
-        out,
-        "<p>{} · {} · {} informational</p>",
-        quantity(summary.errors, "error"),
-        quantity(summary.warnings, "warning"),
-        summary.infos
-    )
-    .unwrap();
+    let levels = [
+        (Severity::Error, quantity(summary.errors, "error")),
+        (Severity::Warning, quantity(summary.warnings, "warning")),
+        (Severity::Info, format!("{} informational", summary.infos)),
+    ];
+    out.push_str("<ul class=finding-totals aria-label='Findings by severity'>");
+    for (severity, count) in &levels {
+        write!(
+            out,
+            "<li data-severity='{}'>{count}</li>",
+            severity.as_str()
+        )
+        .unwrap();
+    }
+    out.push_str("</ul>");
     if result.issues.is_empty() {
         out.push_str("<p class=success>VASTlint reported no findings for this document.</p>");
     }
-    for (i, finding) in result.issues.iter().enumerate() {
-        write!(
-            out,
-            "<div class=finding id=f{i}><strong>{}</strong> <code>{}</code><p>{}</p>",
-            H(finding.severity.as_str()),
-            H(finding.id),
-            H(finding.message)
-        )
-        .unwrap();
-        if let Some(p) = &finding.path {
-            write!(out, "<code>{}</code> ", H(p)).unwrap();
-        }
-        if let (Some(line), Some(ix)) = (finding.line, index) {
-            let label = format!("Line {line}");
-            if let Some(node) = ix.finding_node(finding) {
-                link(out, node, &label);
-            } else {
-                write!(out, "{}", H(&label)).unwrap();
+    for (severity, _) in levels {
+        for (i, issue) in result
+            .issues
+            .iter()
+            .enumerate()
+            .filter(|(_, issue)| issue.severity == severity)
+        {
+            // XML annotations link to the original issue index, independent of display order.
+            write!(out, "<article class=finding id=f{i} data-severity='{}'><header class=finding-head><strong class=severity>{}</strong>", severity.as_str(), severity.as_str()).unwrap();
+            finding_rule_link(out, issue.id);
+            write!(
+                out,
+                "</header><p class=finding-message>{}</p>",
+                H(issue.message)
+            )
+            .unwrap();
+            if issue.path.is_some() || issue.line.is_some() || !issue.spec_ref.is_empty() {
+                out.push_str("<dl class=finding-meta>");
+                if issue.path.is_some() || issue.line.is_some() {
+                    out.push_str("<div><dt>XML source</dt><dd>");
+                    if let Some(path) = &issue.path {
+                        write!(out, "<code>{}</code>", H(path)).unwrap();
+                    }
+                    if let Some(line) = issue.line {
+                        let label = format!("Line {line}");
+                        if let Some(node) = index.and_then(|ix| ix.finding_node(issue)) {
+                            link(out, node, &label);
+                        } else {
+                            write!(out, "<span>{label}</span>").unwrap();
+                        }
+                    }
+                    out.push_str("</dd></div>");
+                }
+                if !issue.spec_ref.is_empty() {
+                    write!(
+                        out,
+                        "<div><dt>Reference</dt><dd>{}</dd></div>",
+                        H(issue.spec_ref)
+                    )
+                    .unwrap();
+                }
+                out.push_str("</dl>");
             }
+            out.push_str("</article>");
         }
-        out.push_str("</div>");
     }
     out.push_str("</section>");
 }

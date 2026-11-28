@@ -80,7 +80,7 @@ dd { margin: 0; } dd small { margin-left: 10px; }
 #source span:target { background: #ffdf99; outline: 1px solid #ac7715; }
 #source a { text-decoration: none; color: #754195; }
 #empty, .notice { padding: 14px; }
-.ad, .finding, .success { padding: 14px 16px; border: 1px solid var(--line); border-radius: 7px; margin: 8px 0; overflow-wrap: anywhere; }
+.ad, .success { padding: 14px 16px; border: 1px solid var(--line); border-radius: 7px; margin: 8px 0; overflow-wrap: anywhere; }
 .adhead { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
 .adhead h3 { font-size: 17px; }.adhead small, .resources small { color: var(--muted); }
 .flow, .narrative, .creative, .placement { margin-top: 8px; }.flow b { margin-right: 5px; }
@@ -228,6 +228,23 @@ footer { margin-block: 15px; }
 
 .issue-count { display: inline-block; border-radius: 4px; padding: 0 5px; background: #f9ebd4; color: #6b4211; font-size: 11px; }
 .row-finding { margin-block: 6px; border-inline-start: 2px solid #bb8739; padding-inline-start: 9px; }
+#findings { max-width: 920px; }
+#findings [data-severity="error"] { --tone: #922722; --wash: #fff0ef; --accent: #b83a32; }
+#findings [data-severity="warning"] { --tone: #734900; --wash: #fff3da; --accent: #a5690b; }
+#findings [data-severity="info"] { --tone: #215289; --wash: #eaf3ff; --accent: #4276ad; }
+.finding-totals, .finding-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.finding-totals { padding: 0; margin: 8px 0 18px; list-style: none; }
+.finding-totals li, .finding .severity { background: var(--wash); color: var(--tone); border-radius: 4px; font-size: 12px; font-weight: 650; padding: 3px 8px; }
+.finding { border: 1px solid var(--line); border-inline-start: 4px solid var(--accent); border-radius: 8px; padding: 16px 18px; margin: 10px 0; overflow-wrap: anywhere; }
+.finding .severity { text-transform: uppercase; letter-spacing: .04em; }
+.rule-ref { min-width: 0; font-size: 13px; text-underline-offset: 3px; }
+.finding .finding-message { font-size: 16px; line-height: 1.5; max-width: 78ch; margin: 10px 0 0; }
+.finding-meta { margin: 12px 0 0; padding-top: 9px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+.finding-meta > div { display: grid; grid-template-columns: 6em minmax(0, 1fr); gap: 8px; margin: 3px 0; }
+.finding-meta dt { font-weight: 600; }
+.finding-meta dd { margin: 0; }
+.finding-meta dd > * { margin-inline-end: 10px; }
+.finding-meta a { white-space: nowrap; }
 .finding:target { border-color: var(--focus); }
 .questions { margin: 4px 0; padding-inline-start: 20px; }
 .questions li + li { margin-top: 5px; }
