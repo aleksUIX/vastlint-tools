@@ -1,19 +1,12 @@
 (() => {
-  function mediaSource(value) {
-    if (!value) return '';
-    if (value.startsWith('data:')) {
-      const sep = value.indexOf(',');
-      if (sep < 0) return '';
-      const header = value.slice(0, sep).toLowerCase();
-      if (!/^data:[\w/+.-]+;base64$/.test(header)) return '';
-      return value;
-    }
-    try {
-      const url = new URL(value);
-      return url.protocol === 'https:' ? url.href : '';
-    } catch {
-      return '';
-    }
+  function assetSource(card) {
+    const href = card.dataset.source || '';
+    if (href) return href;
+    const id = card.dataset.file;
+    if (!id) return '';
+    const image = document.querySelector(`image#${id}`);
+    if (image) return image.getAttribute('href') || '';
+    return document.getElementById('src-' + id)?.getAttribute('value') || '';
   }
 
   const navigation = document.querySelector('.views');
@@ -34,14 +27,7 @@
     const entry = card.closest('.entry');
     const kind = card.dataset.kind;
     const embedded = card.hasAttribute('data-file') || card.hasAttribute('data-inline');
-    const declared = entry.querySelector('.value')?.textContent.trim();
-    if (!declared) continue;
-    let source = mediaSource(declared);
-    if (card.dataset.file) {
-      const file = document.getElementById(card.dataset.file);
-      source = file.localName === 'image' ? mediaSource(file.getAttribute('href')) :
-        mediaSource('data:' + (card.dataset.mime || 'application/octet-stream') + ';base64,' + file.content.textContent);
-    }
+    const source = assetSource(card);
     if (!source) continue;
     assets.set(entry.id, {kind, source, embedded, filename: card.querySelector('strong').textContent});
     let frame;
@@ -80,14 +66,14 @@
           if (video.duration > 0) video.currentTime = Math.min(0.05, video.duration / 2);
         });
         video.addEventListener('loadeddata', () => card.querySelector('.asset-thumb').replaceChildren(video));
-        video.src = mediaSource(source);
+        video.src = source;
         return;
       }
       const img = new Image();
       img.alt = '';
       img.referrerPolicy = 'no-referrer';
       img.onload = () => card.querySelector('.asset-thumb').replaceChildren(img);
-      img.src = mediaSource(source);
+      img.src = source;
     }
 
     function show() {
@@ -120,7 +106,7 @@
         frame.hidden = false;
         message.textContent = 'Could not display ' + filename + '. Check the URL, file availability and browser format support.';
       });
-      media.src = mediaSource(source);
+      media.src = source;
     }
 
     button.hidden = false;

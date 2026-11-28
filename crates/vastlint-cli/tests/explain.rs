@@ -136,7 +136,7 @@ fn previews_only_declared_media_and_embeds_reused_files_once() {
         1
     );
     assert_eq!(html.matches("<span class=asset data-kind=").count(), 3);
-    assert!(html.contains("data-kind='video' data-mime='video/mp4' data-remote"));
+    assert!(html.contains("data-kind='video' data-mime='video/mp4' data-source='https://media.example.test/video.mp4' data-remote"));
     assert!(!html.contains("src=\"https://media.example.test"));
     assert_eq!(
         cmd("https://media.example.test/ad.html").status.code(),
@@ -148,7 +148,7 @@ fn previews_only_declared_media_and_embeds_reused_files_once() {
 fn recognizes_inline_media_and_keeps_other_schemes_inert() {
     let xml = r#"<VAST><Ad><InLine><Creatives><Creative><Linear><MediaFiles><MediaFile type="audio/wav">data:audio/wav;base64,UklGRg==</MediaFile><MediaFile type="image/png">javascript:alert(1)</MediaFile><MediaFile type="video/mp4" apiFramework="VPAID">https://example.test/code</MediaFile></MediaFiles></Linear></Creative></Creatives></InLine></Ad></VAST>"#;
     let html = String::from_utf8(explain(xml).stdout).unwrap();
-    assert!(html.contains("data-kind='audio' data-mime='audio/wav' data-inline"));
+    assert!(html.contains("data-kind='audio' data-mime='audio/wav' data-source='data:audio/wav;base64,UklGRg==' data-inline"));
     assert!(!html.contains(" data-remote>"));
     assert_eq!(html.matches("class=asset-action type=button").count(), 1);
 }

@@ -91,8 +91,10 @@ impl<'a> Preview<'a> {
         if let Some(id) = embedded {
             write!(out, " data-file='asset-{id}'").unwrap();
         } else if self.inline {
+            write!(out, " data-source='{}'", H(self.source)).unwrap();
             out.push_str(" data-inline");
         } else if self.url.is_some() {
+            write!(out, " data-source='{}'", H(self.source)).unwrap();
             out.push_str(" data-remote");
         }
         out.push_str("><span class=asset-thumb aria-hidden=true>");
@@ -190,9 +192,23 @@ impl Embedded {
                 STANDARD.encode_string(&bytes, out);
                 out.push_str("'/></defs></svg>");
             } else {
-                write!(out, "<template id='asset-{}'>", file.id).unwrap();
+                let mime = match file.path.extension().and_then(|ext| ext.to_str()) {
+                    Some("mp4") => "video/mp4",
+                    Some("webm") => "video/webm",
+                    Some("mp3") => "audio/mpeg",
+                    Some("ogg") => "audio/ogg",
+                    Some("wav") => "audio/wav",
+                    _ => "application/octet-stream",
+                };
+                write!(
+                    out,
+                    "<data id='src-asset-{}' value='data:{};base64,",
+                    file.id,
+                    H(mime)
+                )
+                .unwrap();
                 STANDARD.encode_string(&bytes, out);
-                out.push_str("</template>");
+                out.push_str("'></data>");
             }
         }
         Ok(())
