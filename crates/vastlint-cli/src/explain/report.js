@@ -27,7 +27,8 @@
     const entry = card.closest('.entry');
     const kind = card.dataset.kind;
     const embedded = card.hasAttribute('data-file') || card.hasAttribute('data-inline');
-    const source = assetSource(card);
+    const raw = assetSource(card);
+    const source = typeof mediaSource === 'function' ? mediaSource(raw) : raw;
     if (!source) continue;
     assets.set(entry.id, {kind, source, embedded, filename: card.querySelector('strong').textContent});
     let frame;
