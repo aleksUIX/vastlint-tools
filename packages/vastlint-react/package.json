@@ -58,7 +58,7 @@
     "react": ">=18"
   },
   "devDependencies": {
-    "@types/react": "^19.0.0",
+    "@types/react": "^19.3.3",
     "jsdom": "^31.0.1",
     "react": "^19.0.0",
     "react-dom": "^19.2.6",
