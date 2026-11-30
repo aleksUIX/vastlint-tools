@@ -1810,7 +1810,7 @@ version = "0.19.1"
 dependencies = [
  "anstream",
  "anstyle",
- "base64 0.22.1",
+ "base64 0.23.1",
  "clap",
  "mimalloc",
  "regex",
