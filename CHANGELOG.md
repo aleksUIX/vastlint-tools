@@ -1,5 +1,17 @@
 # Changelog
 
+## CLI 0.19.2 (2026-11-30)
+
+### Changed
+
+- **`base64` 0.22.1 → 0.23.1**, **`clap` 4.6.7 → 4.6.10**, **`roxmltree` 0.20.0 → 0.21.2**: dependency updates.
+
+## [0.16.5] (2026-11-30)
+
+### Changed
+
+- **`rmcp` 3.11.0 → 3.12.0**: dependency update.
+
 ## CLI 0.19.1 (2026-11-28)
 
 - The HTML report groups findings by severity and links each rule ID to its documentation on vastlint.org. Each finding shows its message, available XML location, and specification reference.
