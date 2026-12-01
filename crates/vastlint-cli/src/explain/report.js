@@ -28,7 +28,7 @@
     const kind = card.dataset.kind;
     const embedded = card.hasAttribute('data-file') || card.hasAttribute('data-inline');
     const raw = assetSource(card);
-    const source = typeof mediaSource === 'function' ? mediaSource(raw) : raw;
+    const source = mediaSource(raw);
     if (!source) continue;
     assets.set(entry.id, {kind, source, embedded, filename: card.querySelector('strong').textContent});
     let frame;
@@ -67,16 +67,14 @@
           if (video.duration > 0) video.currentTime = Math.min(0.05, video.duration / 2);
         });
         video.addEventListener('loadeddata', () => card.querySelector('.asset-thumb').replaceChildren(video));
-        if (typeof mediaSource === 'function') video.src = mediaSource(source);
-        else video.src = source;
+        video.src = mediaSource(source);
         return;
       }
       const img = new Image();
       img.alt = '';
       img.referrerPolicy = 'no-referrer';
       img.onload = () => card.querySelector('.asset-thumb').replaceChildren(img);
-      if (typeof mediaSource === 'function') img.src = mediaSource(source);
-      else img.src = source;
+      img.src = mediaSource(source);
     }
 
     function show() {
@@ -109,8 +107,7 @@
         frame.hidden = false;
         message.textContent = 'Could not display ' + filename + '. Check the URL, file availability and browser format support.';
       });
-      if (typeof mediaSource === 'function') media.src = mediaSource(source);
-      else media.src = source;
+      media.src = mediaSource(source);
     }
 
     button.hidden = false;

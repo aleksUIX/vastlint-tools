@@ -286,7 +286,7 @@ pub(super) fn render(label: &str, xml: &str, embeds: &mut Embedded) -> std::io::
     raw_source(&mut out, &xml[offset..]);
     out.push_str("</code></pre></section></main>");
     embeds.write_payloads(&mut out)?;
-    write!(out,"<footer>Generated locally with VASTlint {}. The report includes the supplied XML.</footer><script>{}\n{}</script></body></html>",env!("CARGO_PKG_VERSION"),include_str!("report.js"),include_str!("player.js")).unwrap();
+    write!(out,"<footer>Generated locally with VASTlint {}. The report includes the supplied XML.</footer><script>{}\n{}</script></body></html>",env!("CARGO_PKG_VERSION"),include_str!("player.js"),include_str!("report.js")).unwrap();
     Ok(out)
 }
 
