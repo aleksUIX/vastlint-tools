@@ -1,5 +1,17 @@
 # Changelog
 
+## CLI 0.19.3 (2026-12-01)
+
+### Fixed
+
+- Explain HTML reports load `player.js` before `report.js` so media URLs are sanitized before DOM `src` assignment.
+
+## [0.16.6] (2026-12-01)
+
+### Fixed
+
+- Sync `Cargo.lock` after release version bumps so locked Docker and release builds succeed.
+
 ## CLI 0.19.2 (2026-11-30)
 
 ### Changed
