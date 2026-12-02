@@ -19,18 +19,24 @@ function mediaSource(value) {
   }
 }
 
-function assignMediaSrc(element, raw) {
-  if (!raw) return;
-  const embedded = /^data:([\w/+.-]+);base64,([\w+/=]+)$/i.exec(raw);
+function releaseMediaSrc(element) {
+  const src = element.getAttribute('src');
+  if (src && src.startsWith('blob:')) URL.revokeObjectURL(src);
+  element.removeAttribute('src');
+}
+
+function assignMediaSrc(element, value) {
+  if (!value) return;
+  const embedded = /^data:([\w/+.-]+);base64,([\w+/=]+)$/i.exec(value);
   if (embedded) {
-    element.setAttribute(
-      'src',
-      'data:' + embedded[1].toLowerCase() + ';base64,' + embedded[2],
-    );
+    const mime = embedded[1].toLowerCase();
+    const binary = atob(embedded[2]);
+    const bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
+    element.setAttribute('src', URL.createObjectURL(new Blob([bytes], {type: mime})));
     return;
   }
   try {
-    const url = new URL(raw);
+    const url = new URL(value);
     if (url.protocol === 'https:') element.setAttribute('src', url.href);
   } catch {
     // Reject non-URL strings.
@@ -117,7 +123,7 @@ function setupQAPlayer(assets, copyText) {
     const previous = media;
     media = null;
     previous.remove();
-    previous.removeAttribute('src');
+    releaseMediaSrc(previous);
     if (previous.localName !== 'img') previous.load();
     byId('placeholder').hidden = false;
     byId('placeholder').textContent = 'Preview stopped.';

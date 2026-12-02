@@ -47,7 +47,7 @@
 
     function stop() {
       if (!media) return;
-      media.removeAttribute('src');
+      releaseMediaSrc(media);
       if (kind !== 'image') media.load();
       media.remove();
       media = null;
