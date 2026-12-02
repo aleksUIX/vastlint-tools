@@ -19,9 +19,22 @@ function mediaSource(value) {
   }
 }
 
-function assignMediaSrc(element, value) {
-  const href = mediaSource(value);
-  if (href) element.setAttribute('src', href);
+function assignMediaSrc(element, raw) {
+  if (!raw) return;
+  if (raw.startsWith('data:')) {
+    const sep = raw.indexOf(',');
+    if (sep < 0) return;
+    const header = raw.slice(0, sep).toLowerCase();
+    if (!/^data:[\w/+.-]+;base64$/.test(header)) return;
+    element.setAttribute('src', raw);
+    return;
+  }
+  try {
+    const url = new URL(raw);
+    if (url.protocol === 'https:') element.setAttribute('src', url.href);
+  } catch {
+    // Reject non-URL strings.
+  }
 }
 
 function setupQAPlayer(assets, copyText) {
