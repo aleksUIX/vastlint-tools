@@ -67,14 +67,14 @@
           if (video.duration > 0) video.currentTime = Math.min(0.05, video.duration / 2);
         });
         video.addEventListener('loadeddata', () => card.querySelector('.asset-thumb').replaceChildren(video));
-        video.src = mediaSource(source);
+        assignMediaSrc(video, source);
         return;
       }
       const img = new Image();
       img.alt = '';
       img.referrerPolicy = 'no-referrer';
       img.onload = () => card.querySelector('.asset-thumb').replaceChildren(img);
-      img.src = mediaSource(source);
+      assignMediaSrc(img, source);
     }
 
     function show() {
@@ -107,7 +107,7 @@
         frame.hidden = false;
         message.textContent = 'Could not display ' + filename + '. Check the URL, file availability and browser format support.';
       });
-      media.src = mediaSource(source);
+      assignMediaSrc(media, source);
     }
 
     button.hidden = false;

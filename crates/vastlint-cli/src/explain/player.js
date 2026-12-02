@@ -19,6 +19,11 @@ function mediaSource(value) {
   }
 }
 
+function assignMediaSrc(element, value) {
+  const href = mediaSource(value);
+  if (href) element.setAttribute('src', href);
+}
+
 function setupQAPlayer(assets, copyText) {
   const byId = id => document.getElementById('qa-' + id);
   const select = byId('asset');
@@ -214,7 +219,7 @@ function setupQAPlayer(assets, copyText) {
         started = false;
       });
     }
-    current.src = mediaSource(source);
+    assignMediaSrc(current, source);
   });
   byId('ratio').addEventListener('change',resize);
   byId('guides').addEventListener('change',e=>{byId('guide').hidden = !e.target.checked;});
