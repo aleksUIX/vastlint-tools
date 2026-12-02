@@ -21,12 +21,12 @@ function mediaSource(value) {
 
 function assignMediaSrc(element, raw) {
   if (!raw) return;
-  if (raw.startsWith('data:')) {
-    const sep = raw.indexOf(',');
-    if (sep < 0) return;
-    const header = raw.slice(0, sep).toLowerCase();
-    if (!/^data:[\w/+.-]+;base64$/.test(header)) return;
-    element.setAttribute('src', raw);
+  const embedded = /^data:([\w/+.-]+);base64,([\w+/=]+)$/i.exec(raw);
+  if (embedded) {
+    element.setAttribute(
+      'src',
+      'data:' + embedded[1].toLowerCase() + ';base64,' + embedded[2],
+    );
     return;
   }
   try {
