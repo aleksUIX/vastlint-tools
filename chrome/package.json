@@ -11,7 +11,7 @@
     "test": "node --test test/build.test.mjs"
   },
   "dependencies": {
-    "vastlint": "0.16.7"
+    "vastlint": "0.16.8"
   },
   "devDependencies": {
     "@types/chrome": "^0.3.9",
