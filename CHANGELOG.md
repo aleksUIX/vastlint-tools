@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.16.7] (2026-12-09)
+
+### Changed
+
+- Pin published VASTlint engine **0.16.7 → 0.16.8** across MCP, CLI, extensions, client runtime and examples.
+
 ## CLI 0.19.3 (2026-12-01)
 
 ### Fixed
