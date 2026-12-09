@@ -52,7 +52,7 @@
     "access": "public"
   },
   "dependencies": {
-    "vastlint": "0.16.7"
+    "vastlint": "0.16.8"
   },
   "devDependencies": {
     "typescript": "^7.0.2"
