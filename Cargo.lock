@@ -1836,9 +1836,9 @@ dependencies = [
 
 [[package]]
 name = "vastlint-core"
-version = "0.16.7"
+version = "0.16.8"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0b5023b18733676609b7362877a3368e558f1f1fb75381a293fbc168d5a8d5f2"
+checksum = "2a76185416ea584989c88e60649a344e08dc5e2e4ff72804f78e41a285956d3d"
 dependencies = [
  "phf",
  "quick-xml",
