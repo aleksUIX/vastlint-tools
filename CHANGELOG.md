@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.16.8] (2026-12-10)
+
+### Fixed
+
+- **`serde_json` 1.0.154 → 1.0.157** (MCP): address RUSTSEC-2026-0649, RUSTSEC-2026-0655 and RUSTSEC-2026-0659.
+
 ## [0.16.7] (2026-12-09)
 
 ### Changed
