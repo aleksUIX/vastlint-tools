@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.16.4] (2026-12-14)
+
+### Changed
+
+- Pin published VASTlint engine **0.16.8 → 0.16.11** across MCP, CLI, extensions, client runtime and examples.
+- **`rmcp` 3.12.1 → 3.13.0** (MCP), **`serde` 1.0.229 → 1.0.230**: dependency updates.
+
 ## [0.16.8] (2026-12-10)
 
 ### Fixed
