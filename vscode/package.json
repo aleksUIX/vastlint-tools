@@ -1,7 +1,7 @@
 {
   "name": "vastlint",
-  "displayName": "VASTlint \u2014 VAST XML Validator",
-  "description": "Inline linting for IAB VAST 2.0\u20134.4, VMAP 1.0, and DAAST 1.0 ad tags. 246 rules, Problems entries, hovers, fix guidance, docs links. CLI backend with WASM fallback.",
+  "displayName": "VASTlint — VAST XML Validator",
+  "description": "Inline linting for IAB VAST 2.0–4.4, VMAP 1.0, and DAAST 1.0 ad tags. 246 rules, Problems entries, hovers, fix guidance, docs links. CLI backend with WASM fallback.",
   "version": "0.16.3",
   "publisher": "aleksUIX",
   "author": "Aleksander Sekowski <aleks@vastlint.org>",
@@ -98,7 +98,7 @@
         "vastlint.templateIgnoreRegex": {
           "type": "string",
           "default": "",
-          "description": "A JavaScript regex pattern whose matches are erased (same-length replacement) before validation. Use this to strip template expressions so they don't produce false-positive XML parse errors. Examples: Mustache/Handlebars: '\\{\\{[^}]*\\}\\}' \u00b7 ERB/EJS: '<[%=].*?%>' \u00b7 Go templates: '\\{\\{[\\s\\S]*?\\}\\}'"
+          "description": "A JavaScript regex pattern whose matches are erased (same-length replacement) before validation. Use this to strip template expressions so they don't produce false-positive XML parse errors. Examples: Mustache/Handlebars: '\\{\\{[^}]*\\}\\}' · ERB/EJS: '<[%=].*?%>' · Go templates: '\\{\\{[\\s\\S]*?\\}\\}'"
         },
         "vastlint.cliPath": {
           "type": "string",
@@ -117,7 +117,8 @@
     "test": "npm run compile-emit && node --test test/utils.test.mjs"
   },
   "dependencies": {
-    "vastlint-engine": "npm:vastlint@0.16.8"
+    "vastlint": "0.16.11",
+    "vastlint-engine": "npm:vastlint@0.16.11"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
