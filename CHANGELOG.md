@@ -1,6 +1,6 @@
 # Changelog
 
-## [0.16.4] (2026-12-14)
+## [0.16.9] (2026-12-14)
 
 ### Changed
 
@@ -62,7 +62,7 @@
 - Run `vastlint explain tag.xml -o report.html` to generate a standalone report with annotated XML, source-linked findings, a partner handoff, and a trafficking review for each ad.
 - Preview declared images, video, and audio from their XML rows. Use `--embed-asset URL FILE` to include local media for offline review.
 
-## [0.16.4]
+## [0.16.9]
 
 - Move `vastlint-cli` here and pin it, with the other applications, to published VASTlint 0.16.7.
 - Publish the CLI from `cli-vX.Y.Z` tags: the crate, release binaries, container image and Homebrew formula.
