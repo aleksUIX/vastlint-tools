@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "vastlint",
-  "version": "0.16.10",
-  "description": "Validate VAST, VMAP, and DAAST ad tags against IAB Tech Lab specs. Hosted MCP at https://vastlint.org/mcp. Auth none for public tools.",
+  "version": "0.17.0",
+  "description": "Validate VAST, VMAP and DAAST ad tags, including VAST 4.4.1 inline SIMID HTML, at https://vastlint.org/mcp without authentication.",
   "author": {
     "name": "Aleksander Sekowski",
     "email": "aleks@vastlint.org",

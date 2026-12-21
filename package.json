@@ -1,6 +1,6 @@
 {
   "name": "vastlint-tools",
-  "version": "0.16.10",
+  "version": "0.17.0",
   "private": true,
   "description": "OpenAdTech applications and integrations built on the public VASTlint engine.",
   "author": "Aleksander Sekowski <aleks@vastlint.org>",
@@ -23,6 +23,6 @@
     "node": ">=22"
   },
   "dependencies": {
-    "vastlint": "0.16.11"
+    "vastlint": "0.17.0"
   }
 }

@@ -1,10 +1,10 @@
 [package]
 name = "vastlint-mcp"
-version = "0.16.7"
+version = "0.17.0"
 edition = "2021"
 rust-version = "1.86"
 authors = ["Aleksander Sekowski <aleks@vastlint.org>"]
-description = "MCP server for VASTlint, exposing validation tools for AI agents and advertising systems"
+description = "Validate VAST, VMAP and DAAST with 247 rules, including VAST 4.4.1 inline SIMID HTML checks."
 license = "Apache-2.0"
 repository = "https://github.com/aleksUIX/vastlint-tools"
 homepage = "https://vastlint.org"
@@ -17,7 +17,7 @@ name = "vastlint-mcp"
 path = "src/main.rs"
 
 [dependencies]
-vastlint-core = "=0.16.11"
+vastlint-core = "=0.17.0"
 
 # MCP SDK — stdio transport (spec-compliant, works with Claude, Cursor, ARTF)
 rmcp = { version = "3.9", features = ["server", "transport-io", "schemars"] }

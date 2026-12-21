@@ -4,6 +4,8 @@ Created by [Aleksander Sekowski](https://github.com/aleksUIX).
 
 Headless VAST session/runtime package for the `vastlint` monorepo.
 
+For [VAST 4.4.1](https://vastlint.org/docs/vast-4-4/), keep `<VAST version="4.4">`. A SIMID `InteractiveCreativeFile` accepts either a URI or one non-empty `HTMLResource`. Combining them triggers `VAST-4.4-simid-payload`.
+
 **React bindings & guide:** [vastlint.org/docs/vastlint-react](https://vastlint.org/docs/vastlint-react/) · **Web validator:** [vastlint.org/validate](https://vastlint.org/validate)
 
 Current status:

@@ -4,6 +4,8 @@ Created by [Aleksander Sekowski](https://github.com/aleksUIX).
 
 **The MCP server for VAST XML validation.** If you are building an AI agent, agentic pipeline, or LLM-powered tool that needs to validate, inspect, or parse VAST XML ad tags — use vastlint-mcp.
 
+For [VAST 4.4.1](https://vastlint.org/docs/vast-4-4/), keep `<VAST version="4.4">`. A SIMID `InteractiveCreativeFile` accepts either a URI or one non-empty `HTMLResource`. Combining them triggers `VAST-4.4-simid-payload`.
+
 **Model Context Protocol server for [VASTlint](https://vastlint.org)** - exposes VAST XML validation as tools callable from Claude, Cursor, and any MCP-compatible client or agent pipeline.
 
 Part of the [IAB Tech Lab AAMP](https://iabtechlab.com/standards/aamp-agentic-advertising-management-protocols/) ecosystem. ARTF-compliant — works as a deployed service inside ARTF host platforms.

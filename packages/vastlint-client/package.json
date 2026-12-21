@@ -2,7 +2,7 @@
   "name": "vastlint-client",
   "version": "0.1.0",
   "private": true,
-  "description": "Headless VAST session/runtime package built on top of VASTlint.",
+  "description": "Manage VAST sessions and validate ad XML with VAST 4.4.1 inline SIMID HTML checks.",
   "license": "Apache-2.0",
   "author": "Aleksander Sekowski <alex@vastlint.org>",
   "homepage": "https://vastlint.org",
@@ -52,7 +52,7 @@
     "access": "public"
   },
   "dependencies": {
-    "vastlint": "0.16.11"
+    "vastlint": "0.17.0"
   },
   "devDependencies": {
     "typescript": "^7.1.2"

@@ -24,7 +24,7 @@ function loadCatalog(): void {
 const FIX_HINTS: Record<string, string> = {
   'VAST-2.0-root-element':              'Rename the root element to `<VAST>`.',
   'VAST-2.0-root-version':              'Add a `version` attribute to `<VAST>`, e.g. `version="4.2"`.',
-  'VAST-2.0-root-version-value':        'Set version to a known string: 2.0, 3.0, 4.0, 4.1, 4.2, or 4.3.',
+  'VAST-2.0-root-version-value':        'Set version to a known string: 2.0, 3.0, 4.0, 4.1, 4.2, 4.3, or 4.4. Use 4.4 for the 4.4.1 schema.',
   'VAST-4.0-wrapper-root-error':        'A VAST response should have either `<Ad>` elements or `<Error>`, not both.',
   'VAST-2.0-ad-has-inline-or-wrapper':  'Each `<Ad>` must contain exactly one `<InLine>` or `<Wrapper>` child.',
   'VAST-2.0-inline-adsystem':           'Add `<AdSystem>` inside `<InLine>`, e.g. `<AdSystem>My Ad Server</AdSystem>`.',
@@ -71,6 +71,7 @@ const FIX_HINTS: Record<string, string> = {
   'VAST-4.1-verification-no-resource':  'Add `<JavaScriptResource>` or `<ExecutableResource>` inside `<Verification>`.',
   'VAST-4.1-verification-vendor':       'Add `vendor="company.com-omid"` (domain-useCase format) to `<Verification>`.',
   'VAST-4.1-js-resource-apiframework':  'Add `apiFramework="..."` (e.g. `"omid"`) to `<JavaScriptResource>`.',
+  'VAST-4.4-simid-payload': 'Use one URI or one non-empty <HTMLResource> in the SIMID <InteractiveCreativeFile>.',
   'VAST-4.3-js-resource-browser-optional': 'Add `browserOptional="true"` or `"false"` to `<JavaScriptResource>`.',
   'VAST-4.1-exec-resource-apiframework':'Add `apiFramework="..."` to `<ExecutableResource>`.',
   'VAST-4.1-exec-resource-type':        'Add `type="..."` (MIME type) to `<ExecutableResource>`.',

@@ -1,10 +1,10 @@
 [package]
 name = "vastlint-cli"
-version = "0.19.4"
+version = "0.20.0"
 edition = "2021"
 rust-version = "1.86"
 authors = ["Aleksander Sekowski <aleks@vastlint.org>"]
-description = "VAST XML validator and inspector: validate, inspect wrapper chains, and auto-fix IAB VAST 2.0–4.4 ad tags"
+description = "Validate VAST, VMAP and DAAST XML, check VAST 4.4.1 inline SIMID HTML and inspect wrapper chains."
 license = "Apache-2.0"
 repository = "https://github.com/aleksUIX/vastlint-tools"
 homepage = "https://vastlint.org"
@@ -19,7 +19,7 @@ path = "src/main.rs"
 [dependencies]
 base64 = "0.23"
 url = "2"
-vastlint-core = "=0.16.11"
+vastlint-core = "=0.17.0"
 # High-throughput allocator. Removes system-allocator contention when
 # validating many large VAST documents concurrently.
 mimalloc = { version = "0.1", default-features = false }

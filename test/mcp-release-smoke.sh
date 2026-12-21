@@ -110,7 +110,18 @@ assert obj['summary']['errors'] == 0, f"FAIL: MCP validate_vast valid: errors={o
 assert obj['version'] == '4.2', f"FAIL: MCP validate_vast valid: version={obj['version']}"
 print("PASS: MCP validate_vast valid fixture ✓")
 
-# validate_vast — invalid fixture with specific rule ID
+# VAST 4.4.1 retains the 4.4 root version and allows only one SIMID payload.
+inline = open('test/fixtures/valid_4.4_inline_simid.xml').read()
+mixed = inline.replace('<HTMLResource>', 'https://ads.example/offer.html<HTMLResource>')
+for xml, valid in [(inline, True), (mixed, False)]:
+    sid = send({'jsonrpc':'2.0','method':'tools/call','params':{'name':'validate_vast','arguments':{'xml': xml}}})
+    result = json.loads(read_until(sid)['result']['content'][0]['text'])
+    assert result['version'] == '4.4' and result['valid'] is valid, result
+    ids = [issue['id'] for issue in result['issues']]
+    assert ids.count('VAST-4.4-simid-payload') == int(not valid), ids
+print("PASS: MCP validates VAST 4.4.1 inline and conflicting SIMID payloads")
+
+# validate_vast checks an invalid fixture for a specific rule ID
 iid = send({'jsonrpc':'2.0','method':'tools/call','params':{'name':'validate_vast','arguments':{'xml': INVALID_XML}}})
 r = read_until(iid)
 obj = json.loads(r['result']['content'][0]['text'])

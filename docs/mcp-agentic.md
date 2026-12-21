@@ -314,7 +314,7 @@ The local binary is the right choice for latency-sensitive SSAI pipelines and AR
 - [`crates/vastlint-mcp`](../crates/vastlint-mcp/README.md) - full tool schema reference
 - [Common errors](https://github.com/aleksUIX/vastlint/blob/main/docs/common-errors.md) - the VAST mistakes that cost real money
 - [Tutorial](https://github.com/aleksUIX/vastlint/blob/main/docs/tutorial.md) - getting started with VAST validation
-- [Rule reference](https://vastlint.org/docs/rules) - all 246 rules with examples and fix instructions
+- [Rule reference](https://vastlint.org/docs/rules) - all 247 rules with examples and fix instructions
 - [IAB Tech Lab AAMP](https://iabtechlab.com/standards/aamp-agentic-advertising-management-protocols/)
 - [IAB Tech Lab ARTF](https://iabtechlab.com/standards/artf/)
 - [AAMP Buyer Agent SDK](https://github.com/IABTechLab/buyer-agent)

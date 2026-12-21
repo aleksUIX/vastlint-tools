@@ -14,7 +14,7 @@ Supports VAST 2.0 through 4.4 with clean Problems entries, concise hovers, fix g
 - **Multi-block** — validates every `<VAST>...</VAST>` block in a file independently
 - **Live as you type** — re-validates 500 ms after you stop typing, and on every save
 - **CLI backend** — uses the `vastlint` CLI binary when available, falls back to WASM in-process
-- **246 rules** across VAST 2.0–4.4 plus SIMID and OMID validation: required fields, schema structure, URLs, verification semantics, deprecations, and CTV/SSAI advisories
+- **247 rules** across VAST 2.0 through 4.4, including SIMID and OMID checks for required fields, schema structure, URLs, verification semantics, deprecations, and CTV/SSAI advisories
 
 ## How it looks
 
@@ -61,7 +61,7 @@ Docs: vastlint.org/docs/rules/VAST-2.0-inline-adsystem
 
 ## Rules
 
-VASTlint checks 246 rules across:
+VASTlint checks 247 rules across:
 - Required elements and attributes (VAST 2.0–4.4)
 - Value formats (durations, URLs, enums)
 - Schema conformance (unknown elements/attributes)
@@ -82,7 +82,7 @@ Canonical rule catalog:
 - [vastlint.org/docs/rules](https://vastlint.org/docs/rules/) for the hosted per-rule pages
 
 <details>
-<summary>All 246 rules</summary>
+<summary>All 247 rules</summary>
 
 ### VAST 2.0
 
@@ -275,13 +275,14 @@ Supplied standardized payloads are checked by default. Legacy tags do not need t
 
 ### VAST 4.4 rules (CTV Ad Portfolio)
 
-VAST 4.4 is a working-group draft, not a published spec. The CTV Ad Portfolio signaling guidance it accompanies **is** final (2026-07-22), so rules derived from the guidance carry more weight than rules derived from the draft schema. Nothing here errors unless the markup is malformed under any version.
+For [VAST 4.4.1](https://vastlint.org/docs/vast-4-4/), keep `<VAST version="4.4">`. A SIMID `InteractiveCreativeFile` accepts either a URI or one non-empty `HTMLResource`. Combining them triggers `VAST-4.4-simid-payload`. If you use the CLI backend, upgrade to CLI 0.20.0 or later.
 
 The NonLinear content model these rules cover is accepted on any VAST 4.x document, not only on `version="4.4"`, because every example in IAB's final guidance ships it on a 4.2 tag.
 
 | Rule | Severity | Description |
 |------|----------|-------------|
-| [VAST-4.4-version-attribute](https://vastlint.org/docs/rules/VAST-4.4-version-attribute/) | info | Document declares VAST 4.4, a working-group draft rather than a published spec |
+| [VAST-4.4-version-attribute](https://vastlint.org/docs/rules/VAST-4.4-version-attribute/) | info | VAST 4.4 and schema update 4.4.1 both use `version="4.4"` |
+| [VAST-4.4-simid-payload](https://vastlint.org/docs/rules/VAST-4.4-simid-payload/) | error | Use one supported URI or one non-empty `HTMLResource` in a SIMID `InteractiveCreativeFile` |
 | [VAST-4.4-nonlinear-no-renderable-asset](https://vastlint.org/docs/rules/VAST-4.4-nonlinear-no-renderable-asset/) | warning | `<NonLinear>` has a SIMID interactive file but no renderable fallback asset |
 | [VAST-4.4-nonlinear-mediafiles-empty](https://vastlint.org/docs/rules/VAST-4.4-nonlinear-mediafiles-empty/) | error | `<NonLinear>` `<MediaFiles>` contains no renderable or interactive asset |
 | [VAST-4.4-nonlinear-simid-iframe](https://vastlint.org/docs/rules/VAST-4.4-nonlinear-simid-iframe/) | info | `<IFrameResource apiFramework="SIMID">` is superseded by `<InteractiveCreativeFile>` in NonLinear |

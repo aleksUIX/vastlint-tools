@@ -34,6 +34,8 @@ Preserve the prior release approval policy: patch releases use the `patch` envir
 
 ## Build artifacts before publishing them.
 
+The MCP manifest in `crates/vastlint-mcp/server.json` is a template. Its archive coordinates refer to a previously published binary. The release workflow stamps the version, download URL and checksum from the new build before publication.
+
 The release workflow runs MCP protocol checks, builds the four native MCP archives, tests and stages frontend packages, and builds the Chrome archive and VSIX. The release gate precedes publication. GitHub provenance covers the packaged application artifacts. Marketplace publication uses the built extension artifacts.
 
 The engine npm package, the `vastlint-core` crate, the gRPC image, native FFI/NIF artifacts, binding synchronization and engine-to-infrastructure synchronization remain in the engine release workflow. `cli-vX.Y.Z` tags in this repository publish `vastlint-cli`, the CLI binaries, `aleksuix/vastlint` and the Homebrew formula. That workflow reads `ENABLE_CRATES_PUBLISH`, `ENABLE_DOCKER_PUBLISH` and `ENABLE_HOMEBREW_TAP_SYNC`, and it needs `CARGO_REGISTRY_TOKEN`, `DOCKERHUB_USERNAME`, `DOCKERHUB_TOKEN`, `VASTLINT_HOMEBREW_TAP_DEPLOY_KEY` and `BOT_GPG_KEY` in this repository.

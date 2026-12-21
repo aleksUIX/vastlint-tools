@@ -241,7 +241,7 @@ pub struct InspectVastOutput {
 #[tool_router]
 impl VastlintServer {
     #[tool(
-        description = "Validate an IAB ad tag XML document. Accepts VAST 2.0-4.4, VMAP 1.0, and \
+        description = "Validate an IAB ad tag XML document. Accepts VAST 2.0-4.4 (including 4.4.1 SIMID payloads), VMAP 1.0, and \
         DAAST 1.0/1.1. The document type is auto-detected from the root element. \
         Returns all issues found with severity, rule ID, location, and spec reference. \
         A document is valid when errors == 0, regardless of warning or info count. \
@@ -294,7 +294,7 @@ impl VastlintServer {
 
     #[tool(
         description = "Fetch an IAB ad tag XML document from a URL and validate it. \
-        Accepts VAST 2.0-4.4, VMAP 1.0, and DAAST 1.0/1.1 (auto-detected). \
+        Accepts VAST 2.0-4.4 (including 4.4.1 SIMID payloads), VMAP 1.0, and DAAST 1.0/1.1 (auto-detected). \
         Handles redirects. Use max_depth to control how deep VAST wrapper chains are followed \
         (default 5, per IAB VAST 4.x recommendation). \
         AI agents typically receive VAST URLs rather than raw XML — use this tool for that case.",
@@ -479,7 +479,7 @@ impl VastlintServer {
 
     #[tool(
         description = "List the full catalog of validation rules available in vastlint. \
-        Covers VAST 2.0-4.4, VMAP 1.0, and DAAST 1.0/1.1. \
+        Covers VAST 2.0-4.4 (including 4.4.1 SIMID payloads), VMAP 1.0, and DAAST 1.0/1.1. \
         Returns rule IDs, default severities, descriptions, and the external standard each rule \
         is derived from (e.g. \"VAST spec\", \"VAST XSD\", \"IAB VMAP\", \"IAB DAAST\", \"RFC 3986\", \"inferred\"). \
         Call this once and cache the result — the catalog is static. \
@@ -729,7 +729,7 @@ impl ServerHandler for VastlintServer {
         ServerConfig::new(ServerCapabilities::builder().enable_tools().build())
             .with_server_info(Implementation::new("vastlint", env!("CARGO_PKG_VERSION")))
             .with_instructions(
-                "IAB ad tag XML validation and inspection tools. Supports VAST 2.0-4.4, VMAP 1.0, and DAAST 1.0/1.1. \
+                "IAB ad tag XML validation and inspection tools. Supports VAST 2.0-4.4 (including 4.4.1 SIMID payloads), VMAP 1.0, and DAAST 1.0/1.1. \
                  Use validate_vast to check a VAST, VMAP, or DAAST document for spec violations (auto-detected). \
                  Use validate_vast_url to validate a tag fetched from a URL. \
                  Use inspect_vast to follow a VAST wrapper chain hop-by-hop, returning creative \
@@ -765,6 +765,7 @@ fn explain_hint(rule_id: &str) -> &'static str {
         "VAST-2.0-adsystem-quality"      => "Replace the placeholder <AdSystem> with the real serving system name so a bad tag can be traced to its source, e.g. <AdSystem version=\"2.1\">MyAdServer</AdSystem>.",
         "VAST-2.0-adsystem-no-version"   => "Add a version attribute to <AdSystem>, e.g. <AdSystem version=\"2.1\">MyAdServer</AdSystem>. It helps trace provenance when debugging partner discrepancies.",
         "VMAP-1.0-display-break-no-companions" => "A breakType containing \"display\" expects companion/display ads. Add <CompanionAds> to the inline VAST, or change breakType if the break is video-only.",
+        "VAST-4.4-simid-payload" => "Use one URI or one non-empty <HTMLResource> in the SIMID <InteractiveCreativeFile>.",
         "VAST-4.4-adcom-signal-not-integer" => "AdCOM plcmt, pos, playbackmethod and attr are numeric enumerations. Replace the payload with the integer value, e.g. <plcmt>7</plcmt>.",
         "VAST-4.4-adcom-pos-format-mismatch" => "Align pos with the plcmt format: Pause and Screensaver take 7 or 8, Overlay 5, 9, 10, 14 or 15, Squeezeback 11, 12, 13, 16 or 17. Use 0 if the position is genuinely unknown.",
         "VAST-4.4-adcom-playbackmethod-format-mismatch" => "Align playbackmethod with the plcmt format: Pause uses 8 (sound on) or 9 (sound off), Screensaver 10 or 11, and Overlay, Squeezeback and In-Scene use 1 or 2.",

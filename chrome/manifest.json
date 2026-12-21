@@ -2,8 +2,8 @@
   "manifest_version": 3,
   "name": "VASTlint",
   "author": "Aleksander Sekowski",
-  "version": "0.16.3",
-  "description": "Detect and validate VAST, VMAP, and DAAST XML on any page. 246 rules, wrapper chains, SIMID and OMID. By VASTlint.",
+  "version": "0.17.0",
+  "description": "Validate VAST, VMAP and DAAST on any page with 247 rules, including VAST 4.4.1 inline SIMID HTML checks.",
   "permissions": [
     "activeTab",
     "storage"

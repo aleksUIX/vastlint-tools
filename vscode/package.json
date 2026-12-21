@@ -1,8 +1,8 @@
 {
   "name": "vastlint",
-  "displayName": "VASTlint — VAST XML Validator",
-  "description": "Inline linting for IAB VAST 2.0–4.4, VMAP 1.0, and DAAST 1.0 ad tags. 246 rules, Problems entries, hovers, fix guidance, docs links. CLI backend with WASM fallback.",
-  "version": "0.16.3",
+  "displayName": "VASTlint XML Validator",
+  "description": "Lint VAST, VMAP and DAAST XML with 247 rules, including VAST 4.4.1 inline SIMID HTML checks. Get diagnostics, hover help and fixes.",
+  "version": "0.17.0",
   "publisher": "aleksUIX",
   "author": "Aleksander Sekowski <aleks@vastlint.org>",
   "license": "Apache-2.0",
@@ -117,8 +117,8 @@
     "test": "npm run compile-emit && node --test test/utils.test.mjs"
   },
   "dependencies": {
-    "vastlint": "0.16.11",
-    "vastlint-engine": "npm:vastlint@0.16.11"
+    "vastlint": "0.17.0",
+    "vastlint-engine": "npm:vastlint@0.17.0"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",

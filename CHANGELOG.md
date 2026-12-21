@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.17.0] (2026-12-21)
+
+### Changed
+
+- The extensions, MCP server and JavaScript packages use VASTlint 0.17.0. The 247 rules include `VAST-4.4-simid-payload` for inline SIMID HTML in Linear and NonLinear creatives.
+
+## CLI 0.20.0 (2026-12-21)
+
+### Changed
+
+- The CLI validates VAST 4.4.1 SIMID payloads with VASTlint 0.17.0. Use `--vast-version 4.4` for the 4.4.1 schema.
+
 ## [0.16.10] (2026-12-21)
 
 ### Changed

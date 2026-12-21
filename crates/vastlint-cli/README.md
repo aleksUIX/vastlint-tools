@@ -2,10 +2,12 @@
 
 Command line validator for IAB VAST, VMAP, and DAAST. It checks a tag, inspects a wrapper chain, and can apply the fixes the engine knows how to make.
 
+For [VAST 4.4.1](https://vastlint.org/docs/vast-4-4/), keep `<VAST version="4.4">`. A SIMID `InteractiveCreativeFile` accepts either a URI or one non-empty `HTMLResource`. Combining them triggers `VAST-4.4-simid-payload`. Use `--vast-version 4.4` when overriding detection.
+
 The binary is `vastlint`. It links the published `vastlint-core` crate and does not build the engine from a sibling checkout.
 
 ```sh
-cargo install --locked --git https://github.com/aleksUIX/vastlint-tools --tag cli-v0.19.1 vastlint-cli && vastlint telemetry
+cargo install --locked --git https://github.com/aleksUIX/vastlint-tools --tag cli-v0.20.0 vastlint-cli && vastlint telemetry
 vastlint check tag.xml
 ```
 

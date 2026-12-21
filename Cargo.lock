@@ -1818,7 +1818,7 @@ dependencies = [
 
 [[package]]
 name = "vastlint-cli"
-version = "0.19.4"
+version = "0.20.0"
 dependencies = [
  "anstream",
  "anstyle",
@@ -1836,9 +1836,9 @@ dependencies = [
 
 [[package]]
 name = "vastlint-core"
-version = "0.16.11"
+version = "0.17.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f4860ffeee3c8b39fba585c4278f3879e3ade3df416bde909271bdcc7004a51a"
+checksum = "8c3650f6b88bb9b0557f7837eb9e2a31fa44b28cfd66602668333a3bab92d5d9"
 dependencies = [
  "phf",
  "quick-xml",
@@ -1847,7 +1847,7 @@ dependencies = [
 
 [[package]]
 name = "vastlint-mcp"
-version = "0.16.7"
+version = "0.17.0"
 dependencies = [
  "mimalloc",
  "quick-xml",

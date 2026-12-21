@@ -1,9 +1,9 @@
 {
   "name": "vastlint-extension",
   "author": "Aleksander Sekowski <aleks@vastlint.org>",
-  "version": "0.16.3",
+  "version": "0.17.0",
   "private": true,
-  "description": "Chrome extension that detects VAST XML in the DOM and displays inline validation errors/warnings powered by VASTlint WASM",
+  "description": "Validate VAST, VMAP and DAAST on any page with 247 rules, including VAST 4.4.1 inline SIMID HTML checks.",
   "scripts": {
     "build": "node esbuild.config.mjs",
     "dev": "node esbuild.config.mjs --watch",
@@ -11,7 +11,7 @@
     "test": "node --test test/build.test.mjs"
   },
   "dependencies": {
-    "vastlint": "0.16.11"
+    "vastlint": "0.17.0"
   },
   "devDependencies": {
     "@types/chrome": "^0.3.10",
