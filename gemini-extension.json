@@ -1,6 +1,6 @@
 {
   "name": "vastlint",
-  "version": "0.16.4",
+  "version": "0.16.10",
   "mcpServers": {
     "vastlint": {
       "description": "Validate VAST, VMAP, and DAAST ad tags against IAB Tech Lab specs. Public tools, auth none.",
