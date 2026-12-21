@@ -6,6 +6,8 @@ OpenAdTech applications and integrations built on the public [VASTlint engine](h
 
 For [VAST 4.4.1](https://vastlint.org/docs/vast-4-4/), keep `<VAST version="4.4">`. A SIMID `InteractiveCreativeFile` accepts either a URI or one non-empty `HTMLResource`. Combining them triggers `VAST-4.4-simid-payload`.
 
+For local validation, install [CLI 0.20.0](https://github.com/aleksUIX/vastlint-tools/releases/tag/cli-v0.20.0) or upgrade with `brew upgrade aleksUIX/tap/vastlint`. The [tools 0.17.0 release](https://github.com/aleksUIX/vastlint-tools/releases/tag/v0.17.0) includes the extensions, native MCP server and direct installation commands for the JavaScript packages.
+
 Generate a standalone, annotated VAST report with `vastlint explain tag.xml -o report.html`. [Walk through a pause ad report](https://vastlint.org/docs/explain-vast/)
 
 ## What the CLI shares

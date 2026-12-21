@@ -6,6 +6,12 @@ Headless React bindings for `vastlint-client`.
 
 For [VAST 4.4.1](https://vastlint.org/docs/vast-4-4/), keep `<VAST version="4.4">`. A SIMID `InteractiveCreativeFile` accepts either a URI or one non-empty `HTMLResource`. Combining them triggers `VAST-4.4-simid-payload`.
 
+In a React project, install both 0.17.0 packages from the GitHub release so the hooks resolve the matching client.
+
+```sh
+npm install https://github.com/aleksUIX/vastlint-tools/releases/download/v0.17.0/vastlint-client-0.17.0.tgz https://github.com/aleksUIX/vastlint-tools/releases/download/v0.17.0/vastlint-react-0.17.0.tgz
+```
+
 **Guide:** [vastlint.org/docs/vastlint-react](https://vastlint.org/docs/vastlint-react/) · **Web validator:** [vastlint.org/validate](https://vastlint.org/validate)
 
 Current status:
