@@ -85,7 +85,7 @@ jobs:
           sudo apt-get install -y musl-tools
       - name: Set up cross toolchain (Linux aarch64)
         if: matrix.target == 'aarch64-unknown-linux-musl'
-        uses: taiki-e/setup-cross-toolchain-action@badc3f6f9c8610857f621ec458a1507c54bf4484
+        uses: taiki-e/setup-cross-toolchain-action@be8cad6b026df20e8391bf21ae06f34a569cf34a
         with:
           target: ${{ matrix.target }}
       - name: Build (cargo)
