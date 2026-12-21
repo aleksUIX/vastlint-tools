@@ -3,9 +3,9 @@
   "private": true,
   "type": "module",
   "dependencies": {
-    "vastlint-react": "0.15.3",
+    "jsdom": "31.3.0",
     "react": "19.2.0",
     "react-dom": "19.2.0",
-    "jsdom": "26.1.0"
+    "vastlint-react": "0.15.3"
   }
 }
