@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.16.10] (2026-12-21)
+
+### Changed
+
+- **`rmcp` 3.13.0 → 3.16.0** (MCP), **`roxmltree` 0.21.2 → 0.21.3** (CLI), **`tokio` 1.54.1 → 1.54.2** (CLI/MCP), **`jsdom` 31.2.0 → 31.3.0** (React tests): dependency updates.
+
+## CLI 0.19.4 (2026-12-21)
+
+### Changed
+
+- **`roxmltree` 0.21.2 → 0.21.3**, **`tokio` 1.54.1 → 1.54.2**: dependency updates.
+
 ## [0.16.9] (2026-12-14)
 
 ### Changed
