@@ -10,7 +10,7 @@
   },
   "documentation": "https://vastlint.org/docs/rules",
   "license": "Apache-2.0",
-  "version": "0.16.4",
+  "version": "0.17.0",
   "remotes": [
     {
       "type": "sse",
@@ -20,8 +20,8 @@
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/aleksUIX/vastlint-tools/releases/download/v0.16.4/vastlint-mcp-linux-x86_64.tar.gz",
-      "fileSha256": "a6577ca63ebae7d5442147c973844c122039f56edaea6c3b9261c9aea54c95a5",
+      "identifier": "https://github.com/aleksUIX/vastlint-tools/releases/download/v0.17.0/vastlint-mcp-linux-x86_64.tar.gz",
+      "fileSha256": "cb76984fd59cca6f8ef506f0ada67aa3f0e10d8f5eaa1f1ba88a4a8b08006d70",
       "transport": {
         "type": "stdio"
       }
