@@ -127,7 +127,7 @@
     "esbuild": "^0.28.2",
     "fast-uri": "4.2.4",
     "ovsx": "1.5.0",
-    "typescript": "^7.0.2"
+    "typescript": "^7.1.2"
   },
   "overrides": {
     "picomatch": "github:Arulraj-a2b/picomatch#d9a3f12faf186860cfc86c2834c41f38701152f2",
