@@ -29,7 +29,7 @@ if (args[0] === 'view') {
 }
 if (args[0] !== 'publish') process.exit(99);
 fs.appendFileSync(process.env.FAKE_LOG, JSON.stringify({name: require(process.cwd() + '/package.json').name,args,token: Boolean(process.env.NODE_AUTH_TOKEN)}) + '\\n');
-if (process.env.FAKE_FAIL === 'true' || (process.env.FAKE_REJECT_TOKEN === 'true' && process.env.NODE_AUTH_TOKEN)) process.exit(1);
+if (process.env.FAKE_FAIL === 'true' || (process.env.FAKE_REJECT_TOKEN === 'true' && !process.env.NODE_AUTH_TOKEN)) process.exit(1);
 `, { mode: 0o755 });
   try {
     const result = spawnSync('bash', [script, stage], {
@@ -61,11 +61,11 @@ test('recovery of an older version preserves the latest dist-tag', () => {
   for (const call of result.calls) assert.deepEqual(call.args, ['publish', '--provenance', '--tag', 'archive-0.16.1']);
 });
 
-test('a rejected token retries each package with OIDC', () => {
+test('OIDC publish retries each package with NPM_TOKEN when needed', () => {
   const result = runPublication({ token: 'fixture-token', rejectToken: true });
   assert.equal(result.status, 0);
   assert.deepEqual(result.calls.map(call => [call.name, call.token]), [
-    ['vastlint-client', true], ['vastlint-client', false], ['vastlint-react', true], ['vastlint-react', false],
+    ['vastlint-client', false], ['vastlint-client', true], ['vastlint-react', false], ['vastlint-react', true],
   ]);
 });
 

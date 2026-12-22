@@ -3,16 +3,10 @@
 set -euo pipefail
 
 STAGE="$(cd "${1:?Usage: bash scripts/publish-js-packages.sh <stage-directory>}" && pwd)"
-trap 'rm -f "$STAGE/.npmrc"' EXIT
-
-if [ -n "${NODE_AUTH_TOKEN:-}" ]; then
-  printf '%s\n' "//registry.npmjs.org/:_authToken=${NODE_AUTH_TOKEN}" > "$STAGE/.npmrc"
-else
-  unset NODE_AUTH_TOKEN NPM_CONFIG_USERCONFIG
-fi
+trap 'rm -f .npmrc' EXIT
 
 publish_package() {
-  local name="$1" version latest higher dist_tag=latest
+  local name="$1" version latest higher dist_tag=latest token
   version="$(node -p 'require("./package.json").version')"
   if npm view "${name}@${version}" version >/dev/null 2>&1; then
     echo "${name}@${version} is already published"
@@ -25,15 +19,19 @@ publish_package() {
       dist_tag="archive-${version}"
     fi
   fi
+  token="${NODE_AUTH_TOKEN:-}"
+  unset NODE_AUTH_TOKEN NPM_CONFIG_USERCONFIG
+  rm -f .npmrc
+  echo "Publishing ${name}@${version} with OIDC trusted publishing"
   if npm publish --provenance --tag "$dist_tag"; then
     return 0
   fi
-  if [ -z "${NODE_AUTH_TOKEN:-}" ]; then
+  if [ -z "$token" ]; then
     return 1
   fi
-  echo "Retrying ${name} with npm trusted publishing"
-  rm -f "$STAGE/.npmrc"
-  unset NODE_AUTH_TOKEN NPM_CONFIG_USERCONFIG
+  echo "OIDC publish failed; retrying ${name} with NPM_TOKEN"
+  printf '%s\n' "//registry.npmjs.org/:_authToken=${token}" > .npmrc
+  export NODE_AUTH_TOKEN="$token"
   npm publish --provenance --tag "$dist_tag"
 }
 
