@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.17.1] (2026-12-28)
+
+### Changed
+
+- **`rmcp` 3.16.0 → 3.17.0** (MCP), **`quick-xml` 0.42.0 → 0.43.0** (MCP), **`mimalloc` 0.1.52 → 3.7.3** (CLI/MCP), **`tokio` 1.54.2 → 1.55.0** (CLI/MCP): dependency updates.
+
+## CLI 0.20.1 (2026-12-28)
+
+### Changed
+
+- **`mimalloc` 0.1.52 → 3.7.3**, **`tokio` 1.54.2 → 1.55.0**: dependency updates.
+
 ## [0.17.0] (2026-12-21)
 
 ### Changed
