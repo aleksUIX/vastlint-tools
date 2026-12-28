@@ -933,6 +933,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "quick-xml"
+version = "0.43.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d2163a4eb88ec81db00536d33b0a98bc395555c95c6df9da1e5e12b9733b40d7"
+dependencies = [
+ "memchr",
+]
+
+[[package]]
 name = "quinn"
 version = "0.11.12"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1793,7 +1802,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8c3650f6b88bb9b0557f7837eb9e2a31fa44b28cfd66602668333a3bab92d5d9"
 dependencies = [
  "phf",
- "quick-xml",
+ "quick-xml 0.42.0",
  "url",
 ]
 
@@ -1802,7 +1811,7 @@ name = "vastlint-mcp"
 version = "0.17.0"
 dependencies = [
  "mimalloc",
- "quick-xml",
+ "quick-xml 0.43.0",
  "reqwest",
  "rmcp",
  "serde",
