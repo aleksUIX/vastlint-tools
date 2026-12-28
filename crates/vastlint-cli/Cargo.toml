@@ -22,7 +22,7 @@ url = "2"
 vastlint-core = "=0.17.0"
 # High-throughput allocator. Removes system-allocator contention when
 # validating many large VAST documents concurrently.
-mimalloc = { version = "0.1", default-features = false }
+mimalloc = { version = "3.7", default-features = false }
 clap = { version = "4", features = ["derive"] }
 anstream = "1.0"
 anstyle = "1"
