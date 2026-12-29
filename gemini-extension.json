@@ -1,6 +1,6 @@
 {
   "name": "vastlint",
-  "version": "0.17.1",
+  "version": "0.17.2",
   "mcpServers": {
     "vastlint": {
       "description": "Validate VAST, VMAP and DAAST ad tags, including VAST 4.4.1 inline SIMID HTML, at https://vastlint.org/mcp without authentication.",

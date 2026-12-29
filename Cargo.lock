@@ -1781,7 +1781,7 @@ dependencies = [
 
 [[package]]
 name = "vastlint-cli"
-version = "0.20.1"
+version = "0.20.2"
 dependencies = [
  "anstream",
  "anstyle",
@@ -1810,7 +1810,7 @@ dependencies = [
 
 [[package]]
 name = "vastlint-mcp"
-version = "0.17.1"
+version = "0.17.2"
 dependencies = [
  "mimalloc",
  "quick-xml 0.43.0",

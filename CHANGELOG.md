@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.17.2] (2026-12-29)
+
+### Fixed
+
+- Sync `Cargo.lock` workspace package versions so `--locked` builds succeed in CI, Docker and release workflows.
+
+## CLI 0.20.2 (2026-12-29)
+
+### Fixed
+
+- Sync `Cargo.lock` workspace package versions so `--locked` builds succeed in CI, Docker and release workflows.
+
 ## [0.17.1] (2026-12-28)
 
 ### Changed
