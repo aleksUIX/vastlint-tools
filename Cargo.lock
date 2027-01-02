@@ -927,15 +927,6 @@ dependencies = [
 
 [[package]]
 name = "quick-xml"
-version = "0.42.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "41b1177fdf999d2321d3fb46ff47159d9c1fb9ad66a4879f8c50a0b504615e9b"
-dependencies = [
- "memchr",
-]
-
-[[package]]
-name = "quick-xml"
 version = "0.43.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d2163a4eb88ec81db00536d33b0a98bc395555c95c6df9da1e5e12b9733b40d7"
@@ -1799,12 +1790,12 @@ dependencies = [
 
 [[package]]
 name = "vastlint-core"
-version = "0.17.0"
+version = "0.18.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8c3650f6b88bb9b0557f7837eb9e2a31fa44b28cfd66602668333a3bab92d5d9"
+checksum = "665d80a0b749b77a222fe5020f7bab674c6a09bf0f05542ec674a22a034e71e3"
 dependencies = [
  "phf",
- "quick-xml 0.42.0",
+ "quick-xml",
  "url",
 ]
 
@@ -1813,7 +1804,7 @@ name = "vastlint-mcp"
 version = "0.17.2"
 dependencies = [
  "mimalloc",
- "quick-xml 0.43.0",
+ "quick-xml",
  "reqwest",
  "rmcp",
  "serde",
