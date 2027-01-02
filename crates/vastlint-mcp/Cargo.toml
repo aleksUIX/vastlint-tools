@@ -1,10 +1,10 @@
 [package]
 name = "vastlint-mcp"
-version = "0.17.2"
+version = "0.17.3"
 edition = "2021"
 rust-version = "1.86"
 authors = ["Aleksander Sekowski <aleks@vastlint.org>"]
-description = "Validate VAST, VMAP and DAAST with 247 rules, including VAST 4.4.1 inline SIMID HTML checks."
+description = "Validate VAST, VMAP and DAAST with 248 rules, including VAST 4.4.1 inline SIMID HTML checks."
 license = "Apache-2.0"
 repository = "https://github.com/aleksUIX/vastlint-tools"
 homepage = "https://vastlint.org"

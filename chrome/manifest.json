@@ -3,7 +3,7 @@
   "name": "VASTlint",
   "author": "Aleksander Sekowski",
   "version": "0.17.0",
-  "description": "Validate VAST, VMAP and DAAST on any page with 247 rules, including VAST 4.4.1 inline SIMID HTML checks.",
+  "description": "Validate VAST, VMAP and DAAST on any page with 248 rules, including VAST 4.4.1 inline SIMID HTML checks.",
   "permissions": [
     "activeTab",
     "storage"
