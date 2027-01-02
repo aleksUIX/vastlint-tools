@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.17.3] (2027-01-02)
+
+### Changed
+
+- Applications and the MCP server use VASTlint **0.18.1** (248 rules, including `VAST-2.0-root-unknown-child`). VS Code README and marketplace copy resynced with the engine catalog.
+
+## CLI 0.20.3 (2027-01-02)
+
+### Changed
+
+- The CLI validates with VASTlint **0.18.1**.
+
 ## [0.17.2] (2026-12-29)
 
 ### Fixed

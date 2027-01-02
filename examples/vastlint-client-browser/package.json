@@ -8,7 +8,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "vastlint": "0.17.0",
+    "vastlint": "0.18.1",
     "vastlint-client": "file:../../packages/vastlint-client"
   },
   "devDependencies": {

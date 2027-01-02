@@ -1,6 +1,6 @@
 [package]
 name = "vastlint-cli"
-version = "0.20.2"
+version = "0.20.3"
 edition = "2021"
 rust-version = "1.86"
 authors = ["Aleksander Sekowski <aleks@vastlint.org>"]
@@ -19,7 +19,7 @@ path = "src/main.rs"
 [dependencies]
 base64 = "0.23"
 url = "2"
-vastlint-core = "=0.17.0"
+vastlint-core = "=0.18.1"
 # High-throughput allocator. Removes system-allocator contention when
 # validating many large VAST documents concurrently.
 mimalloc = { version = "3.7", default-features = false }

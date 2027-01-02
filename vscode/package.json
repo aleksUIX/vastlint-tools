@@ -1,7 +1,7 @@
 {
   "name": "vastlint",
   "displayName": "VASTlint XML Validator",
-  "description": "Lint VAST, VMAP and DAAST XML with 247 rules, including VAST 4.4.1 inline SIMID HTML checks. Get diagnostics, hover help and fixes.",
+  "description": "Lint VAST, VMAP and DAAST XML with 248 rules, including VAST 4.4.1 inline SIMID HTML checks. Get diagnostics, hover help and fixes.",
   "version": "0.17.0",
   "publisher": "aleksUIX",
   "author": "Aleksander Sekowski <aleks@vastlint.org>",
@@ -117,8 +117,8 @@
     "test": "npm run compile-emit && node --test test/utils.test.mjs"
   },
   "dependencies": {
-    "vastlint": "0.17.0",
-    "vastlint-engine": "npm:vastlint@0.17.0"
+    "vastlint": "0.18.1",
+    "vastlint-engine": "npm:vastlint@0.18.1"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
