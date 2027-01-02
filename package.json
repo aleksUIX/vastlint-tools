@@ -23,6 +23,6 @@
     "node": ">=22"
   },
   "dependencies": {
-    "vastlint": "0.17.0"
+    "vastlint": "0.18.1"
   }
 }
