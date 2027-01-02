@@ -43,11 +43,9 @@ updates:
     - version-update:semver-minor
     - version-update:semver-major
     - version-update:semver-patch
-  # Pinned via npm overrides in package.json; allow patch/security, block major/minor drift
+  # Pinned via npm overrides in package.json (11.0.31). Dependabot cannot resolve
+  # @vscode/vsce's minimatch pin through overrides; ignore all bot bumps here.
   - dependency-name: minimatch
-    update-types:
-    - version-update:semver-major
-    - version-update:semver-minor
 - package-ecosystem: npm
   directory: /
   schedule:
